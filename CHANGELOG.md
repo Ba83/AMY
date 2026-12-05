@@ -1,5 +1,18 @@
 # Änderungen
 
+## 3.6
+- Normales Update über 3.5: gleicher Paketname und gleicher Schlüssel, alle Einstellungen bleiben.
+- Update-Hinweis: AMY fragt bei GitHub nach neuen Versionen (alle 12 Stunden, abschaltbar), auch per Sprache und per Knopf im Setup.
+- Fehlerbericht-Knopf: teilt ein bereinigtes Protokoll (ohne Adressen, Token, Mailadressen).
+- Einrichtungsassistent beim ersten Start.
+- Einstellungen sichern und laden (Datei, Token nur auf Wunsch).
+- Widget für den Startbildschirm und Schnellkachel (ab Android 7): ein Tipp öffnet ein kleines Sprechfenster, ohne die ganze App.
+- Hausgeist als Benachrichtigung über eine Live-Verbindung zu Home Assistant (funktioniert auch bei ausgeschaltetem Bildschirm).
+- Weckwort bei geschlossener App (experimentell, standardmäßig aus): eigene Erkennung auf dem Handy, das Wort wird einmal dreimal vorgesprochen.
+- WLAN-Netzkarte („Zeig mir das WLAN“): Router, Mesh-Knoten und Geräte mit Signalstärke aus der Router-Integration.
+- Setup zeigt, ob Benachrichtigungen, Akku-Optimierung und Sprechfenster-Erlaubnis passen.
+- Szenen und Skripte per Sprache: „Welche Szenen gibt es?“, „Starte Routine …“.
+
 ## 3.5
 - Neuer Paketname `de.esperimente.amy` und neuer Signaturschlüssel (ESPerimente). Einmalig nötig: Die alte AMY (3.4.1 und älter) bitte deinstallieren, Einstellungen neu eintragen. Ab jetzt wieder normale Updates.
 

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Version 3.5</b> · Android 6.0 oder neuer · Home Assistant · keine Cloud-Pflicht · by ESPerimente
+  <b>Version 3.6</b> · Android 6.0 oder neuer · Home Assistant · keine Cloud-Pflicht · by ESPerimente
 </p>
 
 ---
@@ -58,7 +58,12 @@ In der Mitte des Bildschirms arbeitet ein **neuronales Netz**. Es zeigt live, wa
 | 📝 **Gedächtnis** | „Merk dir …“, „Was weißt du über mich?“, „Vergiss …“ |
 | ⏱️ **Timer** | Timer und Erinnerungen, auch bei geschlossener App |
 | ☀️ **Infos** | Wetter, Termine und ein Morgen-Briefing aus Home Assistant |
+| 📶 **WLAN-Karte** | Router, Mesh und Geräte mit Signalstärke aus der Router-Integration |
 | 👻 **Hausgeist** | Erzählt aus dem Logbuch von Home Assistant, was heute im Haus passiert ist |
+| 🔔 **Hintergrund** | Hausgeist als Benachrichtigung, Widget, Schnellkachel und (experimentell) Weckwort bei geschlossener App |
+| 🔄 **Updates** | AMY meldet neue Versionen von GitHub und lässt sich über die alte Version installieren |
+| 💾 **Sicherung** | Einstellungen als Datei sichern und laden, Fehlerbericht ohne Adressen und Token teilen |
+| 🪄 **Einrichtung** | Assistent beim ersten Start: Anrede, Home Assistant, Mikrofon |
 | 🔦 **Taschenlampe** | Per Taste oder „Taschenlampe an“ |
 
 ---
@@ -97,13 +102,13 @@ Ohne Home Assistant funktionieren Uhrzeit, Timer, Gedächtnis, Taschenlampe und 
 
 ## Installation
 
-1. Unter **[Releases](../../releases)** die neueste Datei `AMY-3.5.apk` herunterladen.
+1. Unter **[Releases](../../releases)** die neueste Datei `AMY-3.6.apk` herunterladen.
 2. Die Datei auf dem Handy öffnen.
 3. Android fragt, ob Apps aus dieser Quelle installiert werden dürfen: **erlauben**.
 4. **Installieren** antippen.
 5. Beim ersten Start fragt AMY nach dem **Mikrofon** (für das Weckwort). Erlauben Sie, was Sie nutzen möchten.
 
-> **Aktualisieren:** Eine neue Version einfach über die alte installieren. Alle Einstellungen bleiben erhalten. (Gilt ab Version 3.5. Wer eine ältere Testversion von AMY hat, deinstalliert sie bitte einmal vorher.)
+> **Aktualisieren:** Eine neue Version einfach über die alte installieren. Alle Einstellungen bleiben erhalten. (Gilt ab Version 3.6. Wer eine ältere Testversion von AMY hat, deinstalliert sie bitte einmal vorher.)
 
 ---
 
@@ -385,6 +390,11 @@ Ist Home Assistant nicht erreichbar, spricht automatisch die Handy-Stimme.
 - „Amy, wie spät ist es?“ oder nur „Amy“. AMY antwortet „Ja, Sir?“ und hört dann 8 Sekunden ohne Weckwort zu.
 - Nach jeder Antwort hört AMY noch **6 Sekunden** weiter, für Nachfragen ohne Weckwort.
 - Das Weckwort funktioniert, **solange die App geöffnet ist**. Der Bildschirm bleibt dafür an.
+- **Experimentell (ab 3.6): Weckwort bei geschlossener App.** AMY erkennt das Weckwort dabei selbst, ohne Internet und ohne Google. Einrichten im SETUP unter HINTERGRUND:
+  1. **WECKWORT ANLERNEN** antippen und nach jedem Ton „Amy“ sagen (dreimal, in ruhiger Umgebung).
+  2. **Weckwort auch bei geschlossener App** einschalten.
+  3. **SPRECHFENSTER DIREKT ÖFFNEN ERLAUBEN** („Über anderen Apps einblenden“) und **AKKU-OPTIMIERUNG AUSSCHALTEN**.
+  Danach: „Amy“ sagen, kurz warten, bis das Sprechfenster erscheint, dann den Befehl sprechen. Reagiert AMY zu oft oder zu selten, die **Empfindlichkeit** ändern oder neu anlernen. Android zeigt dabei den grünen Mikrofon-Punkt; das kostet etwas Akku.
 - Der grüne Chip `„AMY“` in der Kopfzeile zeigt, dass das Weckwort aktiv ist.
 
 ---
@@ -423,6 +433,12 @@ Sagen Sie „Amy, zeig mir das Zigbee-Netz“ (auch „Mesh“ oder „Funknetz�
 
 > Voraussetzung: ZHA und ein Token mit Administrator-Rechten. Zigbee2MQTT wird noch nicht unterstützt.
 
+## WLAN-Netz anzeigen (ab 3.6)
+
+„Zeig mir das WLAN“ oder „Wie ist der WLAN-Empfang?“ öffnet eine Netzkarte wie beim Zigbee-Netz. In der Mitte ist der Router, innen sitzen die Mesh-Knoten, außen die verbundenen Geräte. Die Farbe zeigt die Signalstärke: grün ab −60 dBm, gelb bis −72 dBm, rot darunter. Ein Gerät antippen zeigt dBm, Frequenzband und Datenrate. AMY sagt dazu, welche Geräte schwachen Empfang haben.
+
+Voraussetzung ist eine Router-Integration in Home Assistant, die WLAN-Geräte als `device_tracker` mit Signalwert anlegt. Getestet ist das Format von **Huawei Mesh Router** (HACS) mit den Attributen `rssi`, `connected_via` und `interface_type`. Andere Integrationen mit `rssi` oder `signal` funktionieren meist auch.
+
 ## Hausgeist
 
 Der Reiter **GEIST** zeigt, was heute im Haus passiert ist. AMY liest dafür das Logbuch von Home Assistant seit Mitternacht und lässt einen kleinen Geist erzählen:
@@ -437,6 +453,21 @@ Der Reiter **GEIST** zeigt, was heute im Haus passiert ist. AMY liest dafür das
 **Spontane Meldungen:** Im SETUP unter *Hausgeist meldet sich bei Ereignissen* einschalten. Dann sagt AMY wichtige Ereignisse sofort an, während die App offen ist.
 
 > **Speichern:** Unten im SETUP sitzt der Knopf **SPEICHERN**. Er sichert alle Einstellungen und kehrt zum Hauptbild zurück. (Beim Verlassen des SETUP wird zusätzlich automatisch gespeichert.)
+
+## Widget, Schnellkachel und Hintergrund (ab 3.6)
+
+- **Sprechfenster:** Widget, Schnellkachel und Weckwort öffnen nicht die ganze App, sondern ein kleines Fenster unten auf dem Bildschirm. AMY hört zu, schaltet, antwortet und schließt es wieder. Für Kameras, Zigbee-Netz, Wetter-Anzeige und Ähnliches öffnet sich das Hauptbild.
+- **Widget:** Auf dem Startbildschirm lange drücken, Widgets, **AMY**.
+- **Schnellkachel:** In der Statusleiste den Stift antippen und die Kachel **AMY** nach oben ziehen (ab Android 7).
+- **Hausgeist als Benachrichtigung:** Im SETUP unter HINTERGRUND einschalten. AMY hält dann eine Live-Verbindung zu Home Assistant und meldet Haustür, Schlösser, Personen und fertige Geräte sofort, auch bei geschlossener App und ausgeschaltetem Bildschirm. Dafür müssen Benachrichtigungen erlaubt und die Akku-Optimierung ausgeschaltet sein; der Status steht im SETUP.
+- **Szenen und Skripte:** „Welche Szenen gibt es?“, „Aktiviere Gute Nacht“, „Starte Routine Kino Modus“.
+
+## Updates, Sicherung und Fehlerbericht (ab 3.6)
+
+- **Update:** AMY sucht beim Start höchstens alle 12 Stunden bei GitHub nach einer neuen Version (anonym, abschaltbar) und sagt Bescheid. Auch per Sprache: „Gibt es ein Update?“. Die neue Datei einfach über die alte installieren.
+- **Sicherung:** SETUP → SICHERUNG & FEHLERBERICHT → *Einstellungen sichern* legt eine Textdatei an. Das Token ist nur enthalten, wenn du es ausdrücklich ankreuzt. *Einstellungen laden* stellt alles wieder her.
+- **Fehlerbericht:** Teilt ein Protokoll der letzten Ereignisse. Adressen, Token und Mailadressen werden vorher entfernt.
+- **Einrichtungsassistent:** Erscheint nur beim allerersten Start ohne Home-Assistant-Daten.
 
 ## Zugriff von unterwegs (Tailscale)
 
@@ -456,6 +487,7 @@ Tailscale muss am Handy verbunden sein (Android: „Always-on VPN“). Die Verbi
 | Mikrofon | Sprachbefehle, Weckwort | für Sprache |
 | Internet | Verbindung zu Home Assistant und Ollama im Heimnetz | ja |
 | Vibration | Timer-Benachrichtigung | nein |
+| Vordergrunddienst, Start nach Neustart, Vollbild-Benachrichtigung, Wachhalten, Über anderen Apps einblenden, Akku-Optimierung | Nur für die optionalen Hintergrund-Funktionen (Weckwort, Hausgeist, Sprechfenster) | nein |
 
 AMY braucht **keine** Kamera-Berechtigung. Die Taschenlampe läuft ohne Kamerabild.
 
