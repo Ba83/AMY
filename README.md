@@ -97,13 +97,13 @@ Ohne Home Assistant funktionieren Uhrzeit, Timer, Gedächtnis, Taschenlampe und 
 
 ## Installation
 
-1. Unter **[Releases](../../releases)** die neueste Datei `AMY-3.4.apk` herunterladen.
+1. Unter **[Releases](../../releases)** die neueste Datei `AMY-3.5.apk` herunterladen.
 2. Die Datei auf dem Handy öffnen.
 3. Android fragt, ob Apps aus dieser Quelle installiert werden dürfen: **erlauben**.
 4. **Installieren** antippen.
 5. Beim ersten Start fragt AMY nach dem **Mikrofon** (für das Weckwort). Erlauben Sie, was Sie nutzen möchten.
 
-> **Aktualisieren:** Eine neue Version einfach über die alte installieren. Alle Einstellungen bleiben erhalten.
+> **Aktualisieren:** Eine neue Version einfach über die alte installieren. Alle Einstellungen bleiben erhalten. (Gilt ab Version 3.5. Wer eine ältere Testversion von AMY hat, deinstalliert sie bitte einmal vorher.)
 
 ---
 
