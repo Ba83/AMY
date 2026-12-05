@@ -1,0 +1,556 @@
+<p align="center">
+  <img src="docs/bilder/banner.svg" alt="A.M.Y. – Always Minding Your home · Sprachassistent für Android und Home Assistant" width="100%">
+</p>
+
+<p align="center">
+  <b>Version 3.5</b> · Android 6.0 oder neuer · Home Assistant · keine Cloud-Pflicht · by ESPerimente
+</p>
+
+---
+
+# A.M.Y. – Always Minding Your home · Sprachassistent für Android und Home Assistant
+
+AMY ist ein persönlicher Sprachassistent für Android-Handys. Sie hört auf ihr Weckwort, steuert Ihr Home Assistant, zeigt Kameras live an, merkt sich Dinge, stellt Timer und antwortet mit einer Butler-Stimme Ihrer Wahl.
+
+In der Mitte des Bildschirms arbeitet ein **neuronales Netz**. Es zeigt live, was AMY gerade hört, erkennt und tut: Begriffe wie `WOHNZIMMER`, `GERÄT: Deckenlampe` oder `AKTION: AN` erscheinen direkt an den Neuronen.
+
+**Der Name:** AMY steht für *Always Minding Your home*, „immer auf Ihr Zuhause achtgebend“. So wie ein treuer Hund. Und tatsächlich: Der Name stammt von der Hündin des Entwicklers.
+
+## Inhalt
+
+1. [Funktionen](#funktionen)
+2. [Bildschirmfotos](#bildschirmfotos)
+3. [Voraussetzungen](#voraussetzungen)
+4. [Installation](#installation)
+5. [Ersteinrichtung](#ersteinrichtung)
+6. [Die Oberfläche](#die-oberfläche)
+7. [Sprachbefehle](#sprachbefehle)
+8. [Kameras und Geräte anzeigen](#kameras-und-geräte-anzeigen)
+9. [Das Gehirn: freie Fragen](#das-gehirn-freie-fragen)
+10. [Stimmen und Charaktere](#stimmen-und-charaktere)
+11. [Weckwort](#weckwort)
+12. [Gedächtnis](#gedächtnis)
+13. [Timer und Erinnerungen](#timer-und-erinnerungen)
+14. [Wetter, Termine und Morgen-Briefing](#wetter-termine-und-morgen-briefing)
+15. [Hausgeist](#hausgeist)
+16. [Zugriff von unterwegs (Tailscale)](#zugriff-von-unterwegs-tailscale)
+17. [Berechtigungen](#berechtigungen)
+18. [Datenschutz](#datenschutz)
+19. [Fehlerbehebung](#fehlerbehebung)
+20. [Bekannte Grenzen](#bekannte-grenzen)
+21. [Danke](#danke)
+22. [Lizenz](#lizenz)
+
+---
+
+## Funktionen
+
+| Bereich | Was AMY kann |
+|---|---|
+| 🧠 **Neuronales Netz** | Ein leuchtendes Gehirn aus Neuronen und Synapsen, das sich leicht dreht und live zeigt, was AMY hört, denkt und tut |
+| 🎙️ **Sprache** | Mikrofon-Taste oder Weckwort „Amy“, solange die App offen ist |
+| 🏠 **Haussteuerung** | Voller Zugriff auf alle Entitäten Ihres Home Assistant: Lichter, Schalter, Heizung, Rollläden, Szenen, Skripte |
+| 📷 **Kameras** | „Zeig mir die Kameras“: Livebilder als Fenster direkt im Hauptbild |
+| 🎛️ **Bedienkacheln** | Lichter mit Dimmer, Schalter, Thermostate mit − / +, Rollläden mit ▲ ■ ▼ |
+| 💬 **Gehirn** | Freie Fragen an den Assist von Home Assistant oder an eine lokale KI (Ollama) |
+| 🗣️ **Stimmen** | Handy-Stimmen oder Stimmen aus Home Assistant (Piper, Edge TTS, Home Assistant Cloud …) |
+| 🎩 **Charaktere** | Klassisch, Butler, Edwin oder Flink, mit eigener Tonlage und Begrüßung |
+| 📝 **Gedächtnis** | „Merk dir …“, „Was weißt du über mich?“, „Vergiss …“ |
+| ⏱️ **Timer** | Timer und Erinnerungen, auch bei geschlossener App |
+| ☀️ **Infos** | Wetter, Termine und ein Morgen-Briefing aus Home Assistant |
+| 👻 **Hausgeist** | Erzählt aus dem Logbuch von Home Assistant, was heute im Haus passiert ist |
+| 🔦 **Taschenlampe** | Per Taste oder „Taschenlampe an“ |
+
+---
+
+## Bildschirmfotos
+
+<p align="center">
+  <img src="docs/bilder/oberflaeche.svg" alt="Aufbau des Hauptbildschirms" width="90%">
+</p>
+
+<!--
+  Echte Bildschirmfotos: Dateien in den Ordner "screenshots" legen
+  (Namen siehe screenshots/README.md). Dann diese Zeilen aktivieren:
+
+<p align="center">
+  <img src="screenshots/hauptbild.png" width="30%">
+  <img src="screenshots/kameras.png" width="30%">
+  <img src="screenshots/setup.png" width="30%">
+</p>
+-->
+
+---
+
+## Voraussetzungen
+
+- **Android-Handy** mit Android 6.0 oder neuer
+- **Home Assistant** im Heimnetz (für Haussteuerung, Kameras, Wetter, Termine)
+- **Google-App** oder eine andere Spracherkennung auf dem Handy (für Sprachbefehle)
+- *Optional:* Piper oder Edge TTS in Home Assistant (für Butler-Stimmen)
+- *Optional:* Ollama im Heimnetz (für eine lokale KI)
+- *Optional:* Tailscale (für Zugriff von unterwegs)
+
+Ohne Home Assistant funktionieren Uhrzeit, Timer, Gedächtnis, Taschenlampe und Akku-Anzeige trotzdem.
+
+---
+
+## Installation
+
+1. Unter **[Releases](../../releases)** die neueste Datei `AMY-3.4.apk` herunterladen.
+2. Die Datei auf dem Handy öffnen.
+3. Android fragt, ob Apps aus dieser Quelle installiert werden dürfen: **erlauben**.
+4. **Installieren** antippen.
+5. Beim ersten Start fragt AMY nach dem **Mikrofon** (für das Weckwort). Erlauben Sie, was Sie nutzen möchten.
+
+> **Aktualisieren:** Eine neue Version einfach über die alte installieren. Alle Einstellungen bleiben erhalten.
+
+---
+
+## Ersteinrichtung
+
+Tippen Sie unten rechts auf **SETUP**.
+
+### 1. Home Assistant verbinden
+
+| Feld | Inhalt | Beispiel |
+|---|---|---|
+| Adresse | IP-Adresse und Port Ihres Home Assistant | `http://192.168.178.20:8123` |
+| Token | Langlebiges Zugriffs-Token | `eyJhbGciOi…` |
+
+**So erstellen Sie das Token:**
+
+1. Home Assistant im Browser öffnen.
+2. Unten links auf Ihren **Benutzernamen** (Profil) klicken.
+3. Reiter **Sicherheit** öffnen.
+4. Ganz unten bei **Langlebige Zugriffs-Tokens** auf **Token erstellen** klicken.
+5. Einen Namen vergeben, zum Beispiel `AMY`.
+6. Das Token kopieren und in AMY einfügen. Es wird nur einmal angezeigt.
+
+> **Wichtig:** Das Token sollte von einem **Administrator** stammen. Nur dann kann AMY die Räume (Bereiche) Ihrer Geräte lesen.
+>
+> **Tipp:** Verwenden Sie die IP-Adresse statt `homeassistant.local`. Viele Handys lösen `.local`-Namen nicht zuverlässig auf.
+
+Mit **VERBINDUNG TESTEN** prüfen Sie alles. AMY meldet dann zum Beispiel: `✓ Verbunden. 761 Entitäten, 9 Räume, 1 Wetter, 2 Kalender.`
+
+### 2. Stimme wählen
+
+Unter **STIMME** einen **Charakter** und eine **Stimmenquelle** wählen, dann **STIMME TESTEN**. Mehr dazu unter [Stimmen und Charaktere](#stimmen-und-charaktere).
+
+### 3. Weckwort einschalten (optional)
+
+Unter **WECKWORT** den Haken setzen. Ab jetzt reicht „Amy, …“, solange die App geöffnet ist.
+
+### 4. Gehirn wählen (optional)
+
+Unter **GEHIRN** festlegen, wer freie Fragen beantwortet. Mehr dazu unter [Das Gehirn](#das-gehirn-freie-fragen).
+
+**Fertig.** Sagen Sie zum Test: „Amy, welche Lichter sind an?“
+
+---
+
+## Die Oberfläche
+
+| Nr. | Bereich | Bedeutung |
+|---|---|---|
+| 1 | **Kopfzeile** | Name, Version, Uhrzeit. Die Chips zeigen: Verbindung zu Home Assistant, Weckwort aktiv, welches Gehirn arbeitet |
+| 2 | **Neuronales Netz** | Zeigt, was AMY tut. Antippen startet das Zuhören |
+| 3 | **Gedankenspur** | Die letzten drei Gedanken mit Uhrzeit |
+| 4 | **Gespräch** | Ihre letzte Frage (SIE) und AMYs Antwort |
+| 5 | **Dock** | Reiter HAUS, INFO, GEIST und SYSTEM |
+| 6 | **Bedienleiste** | STATUS · LICHT · **SPRICH** · GERÄTE · SETUP |
+
+### Was das Netz Ihnen zeigt
+
+<p align="center">
+  <img src="docs/bilder/zustaende.svg" alt="Die vier Zustände des neuronalen Netzes" width="100%">
+</p>
+
+| Farbe | Zustand | Was passiert |
+|---|---|---|
+| Cyan | **Bereit** | AMY wartet, vereinzelte Signale |
+| Weiß | **Ich höre** | Die linke Seite (Eingang) feuert im Takt Ihrer Stimme |
+| Violett | **Denke nach** | Signal-Kaskaden quer durch das Netz, z. B. während eine KI antwortet |
+| Orange | **Spreche** | Die rechte Seite (Ausgang) pulsiert |
+
+Während AMY einen Satz verarbeitet, erscheinen an den Neuronen gelbe **Gedanken-Etiketten**, zum Beispiel:
+
+```
+HÖRE: „Deckenlampe im Wohnzimmer an“
+DECKENLAMPE
+WOHNZIMMER
+ABSICHT: HAUS / FREIE FRAGE
+GERÄT: Deckenlampe
+AKTION: ON
+```
+
+### Das Dock
+
+| Reiter | Inhalt |
+|---|---|
+| **HAUS** | Ihre Favoriten oder, ohne Favoriten, eine Lage: Lichter an, offene Türen und Fenster, Bewegung, wer zu Hause ist. Unten **ALLE GERÄTE** |
+| **INFO** | Wetter und Termine von heute und morgen |
+| **GEIST** | Tageschronik des Hausgeists: Uhrzeit, Ereignis, wichtige Momente hell |
+| **SYSTEM** | Akku, Temperatur, Gehirn, Timer, Weckwort, Taschenlampe |
+
+### Die Tasten
+
+| Taste | Funktion |
+|---|---|
+| **STATUS** | AMY liest Uhrzeit, Akku und Ihre Favoriten vor |
+| **LICHT** | Taschenlampe des Handys an oder aus |
+| **SPRICH** | Zuhören starten (auch: Netz antippen) |
+| **GERÄTE** | Geräte-Browser mit allen Entitäten |
+| **SETUP** | Einstellungen |
+
+---
+
+## Sprachbefehle
+
+Sagen Sie „Amy, …“ (mit Weckwort) oder tippen Sie auf **SPRICH** und sprechen Sie direkt.
+
+<p align="center">
+  <img src="docs/bilder/ablauf.svg" alt="So verarbeitet AMY einen Satz" width="100%">
+</p>
+
+### Allgemein
+
+| Sie sagen | AMY |
+|---|---|
+| „Wie spät ist es?“ | sagt die Uhrzeit |
+| „Status“ / „Lagebericht“ | liest Uhrzeit, Akku und Favoriten vor |
+| „Wie voll ist der Akku?“ | sagt den Akkustand |
+| „Taschenlampe an“ / „Taschenlampe aus“ | schaltet die Taschenlampe |
+| „Sei still“ / „Stopp“ | hört sofort auf zu sprechen |
+| „Danke“ | „Stets zu Diensten, Sir.“ |
+
+### Haus steuern
+
+AMY kennt alle Geräte aus Home Assistant mit Namen und Raum.
+
+| Sie sagen | AMY |
+|---|---|
+| „Deckenlampe an“ | schaltet genau diese Lampe |
+| „Licht im Wohnzimmer aus“ | schaltet **alle** Lichter im Wohnzimmer |
+| „Alle Lichter aus“ | schaltet alle Lichter aus |
+| „Stehlampe im Wohnzimmer an“ | Name und Raum kombiniert |
+| „Heizung Bad auf 21 Grad“ | stellt das Thermostat |
+| „Rollladen Küche runter“ / „… hoch“ | fährt den Rollladen |
+| „Aktiviere Szene Kino“ | startet eine Szene |
+| „Wie warm ist es im Schlafzimmer?“ | liest die Temperatur |
+| „Luftfeuchtigkeit im Bad“ | liest die Luftfeuchtigkeit |
+| „Ist die Haustür offen?“ | sagt den Zustand |
+| „Welche Lichter sind an?“ | zählt die eingeschalteten Lichter auf |
+
+> AMY schaltet nur, wenn sie sich sicher ist. Ein ungenaues „Licht an“ ohne Raum gibt sie an das Gehirn weiter, statt blind etwas zu schalten. Schlösser schaltet AMY aus Sicherheitsgründen nicht per Tippen.
+
+### Anzeigen
+
+| Sie sagen | AMY |
+|---|---|
+| „Zeig mir die Kameras“ | alle Kameras als Livebild |
+| „Zeig mir Kamera Wohnzimmer“ | Kameras im Raum oder mit diesem Namen |
+| „Zeig mir Kamera 2“ | die zweite Kamera der Liste |
+| „Zeig mir die Lampen im Wohnzimmer“ | Lichter mit Dimmer |
+| „Zeig mir die Steckdosen“ | Schalter zum Antippen |
+| „Zeig mir die Thermostate“ | Thermostate mit − / + |
+| „Zeig mir die Rollläden“ | Rollläden mit ▲ ■ ▼ |
+| „Schließen“ / „Fenster zu“ | schließt das Fenster |
+
+### Wetter, Termine, Hausgeist
+
+| Sie sagen | AMY |
+|---|---|
+| „Wie wird das Wetter?“ | Wetter von heute |
+| „Was steht heute an?“ / „Welche Termine habe ich?“ | Termine heute und morgen |
+| „Guten Morgen“ / „Briefing“ | Wetter und Termine zusammen |
+| „Hausgeist, was war heute los?“ | Der Hausgeist erzählt den Tag |
+
+### Timer und Gedächtnis
+
+| Sie sagen | AMY |
+|---|---|
+| „Timer 10 Minuten“ | stellt einen Timer |
+| „Erinnere mich in 20 Minuten an die Wäsche“ | Erinnerung mit Text |
+| „Stell einen Timer auf eine halbe Stunde“ | versteht auch Wörter |
+| „Wie lange läuft der Timer noch?“ | Restzeit |
+| „Timer stopp“ | löscht den Timer |
+| „Merk dir, dass ich Kaffee schwarz trinke“ | speichert eine Notiz |
+| „Was weißt du über mich?“ | liest alle Notizen vor |
+| „Vergiss das mit dem Kaffee“ | löscht passende Notizen |
+| „Vergiss alles“ | löscht das Gedächtnis |
+
+### Alles andere
+
+Jede andere Frage geht an das **Gehirn**, zum Beispiel „Wie hoch ist der Eiffelturm?“ oder „Erzähl mir einen Witz“.
+
+---
+
+## Kameras und Geräte anzeigen
+
+Auf „Zeig mir …“ öffnet AMY ein Glas-Fenster **direkt im Hauptbild**. Das Netz bleibt darüber sichtbar, und das Weckwort hört weiter zu.
+
+### Kameras
+
+- **Tippen** auf eine Kamera zeigt sie groß, **ZURÜCK** führt zur Übersicht.
+- Unten rechts steht, wie das Bild kommt:
+  - **LIVE** (rot): echtes Livebild aus Home Assistant
+  - **BILD**: etwa ein Standbild pro Sekunde, wenn die Kamera keinen Stream liefert
+  - **ALT**: seit 5 Sekunden kein neues Bild
+- In der Großansicht pausieren die anderen Kameras, um Datenvolumen zu sparen.
+
+### Bedienkacheln
+
+| Gerät | Bedienung |
+|---|---|
+| Licht | Kachel antippen = an/aus, Regler = Helligkeit |
+| Schalter, Steckdose | Kachel antippen = an/aus |
+| Thermostat | − / + ändern die Solltemperatur, angezeigt werden Ist-Temperatur und Modus |
+| Rollladen | ▲ hoch · ■ stopp · ▼ runter |
+
+Die Kacheln aktualisieren sich alle 3 Sekunden.
+
+### Geräte-Browser
+
+Die Taste **GERÄTE** (oder **ALLE GERÄTE** im Dock) zeigt alle Entitäten:
+
+- Filter nach **Typ** (Lichter, Schalter, Sensoren, Türen & Fenster, Klima, Rollläden, Szenen …) und **Raum**
+- **Suche** nach Namen
+- **Antippen** schaltet das Gerät
+- **☆** legt bis zu 5 **Favoriten** ins Dock (Reiter HAUS)
+
+---
+
+## Das Gehirn: freie Fragen
+
+Was AMY nicht selbst erledigt, beantwortet das Gehirn. Einstellung unter **SETUP → GEHIRN**.
+
+| Gehirn | Beschreibung |
+|---|---|
+| **Home Assistant Assist** | Fragen gehen an den Sprachassistenten von Home Assistant. Im Feld **Assist-Agent** kann ein bestimmter Agent eingetragen werden, z. B. `conversation.ollama` oder ein KI-Agent mit eigenem API-Schlüssel. Leer = Standard-Agent. Die genaue ID finden Sie unter *Entwicklerwerkzeuge → Zustände*, Filter `conversation.` |
+| **Ollama** | Eine lokale KI im Heimnetz. Adresse z. B. `http://192.168.178.30:11434` und Modell z. B. `llama3.2`. Mit **OLLAMA-MODELLE LADEN** prüfen. Ollama muss mit `OLLAMA_HOST=0.0.0.0` laufen, damit das Handy es erreicht |
+| **Aus** | Nur eingebaute Befehle |
+
+Bei Ollama können Sie unter **Persönlichkeit** Wünsche angeben, etwa „etwas frecher, gern mit Filmzitaten“. AMY gibt Ollama außerdem Datum, Uhrzeit, Ihre Notizen und die Lage im Haus mit.
+
+> **Hinweis zu Claude:** Ein Claude-Pro-Abo darf nur in Anthropics eigenen Apps genutzt werden. Wer Claude in AMY möchte, braucht einen eigenen API-Schlüssel, zum Beispiel über einen Home-Assistant-Agenten mit API-Schlüssel.
+
+---
+
+## Stimmen und Charaktere
+
+### Charaktere
+
+| Charakter | Art | Begrüßung |
+|---|---|---|
+| **Klassisch** | ruhig, tief, trocken | „Guten Abend, Sir. Alle Systeme online.“ |
+| **Butler** | älterer Herr, gemessen | „… Ich stehe zu Ihren Diensten.“ |
+| **Edwin** | förmlich und präzise | „… Zu Ihren Diensten, wie stets.“ |
+| **Flink** | hell und schnell | „… Systeme laufen, Boss.“ |
+| **Eigene Einstellung** | Tonhöhe und Tempo frei | — |
+
+Die **Anrede** („Sir“) stellen Sie oben im SETUP ein.
+
+### Stimmenquelle: Handy
+
+Jede auf dem Handy installierte Sprach-Engine erscheint in der Liste, zum Beispiel Google-Sprachausgabe, Samsung TTS, RHVoice oder SherpaTTS (Piper-Stimmen, offline). Mit **WEITERE STIMMEN INSTALLIEREN** öffnen Sie die Android-Einstellungen.
+
+### Stimmenquelle: Home Assistant
+
+AMY spricht mit jeder Sprach-Engine Ihres Home Assistant. Das Audio wird auf dem Handy abgespielt.
+
+1. Stimmenquelle **Home Assistant** wählen.
+2. **HA-STIMMEN LADEN** tippen.
+3. Engine und Stimme wählen, dann **STIMME TESTEN**.
+
+**Kostenlose Stimmen für Home Assistant:**
+
+| Engine | Art | Empfehlung |
+|---|---|---|
+| **Piper** (Add-on + Wyoming) | lokal, ohne Internet | Thorsten (klar), Karlsson (tief), Pavoque (sonor). Für die Butler-Stimmen gibt es eigene Knöpfe |
+| **Edge TTS** (HACS-Integration) | Cloud, kostenlos, inoffiziell | `de-DE-ConradNeural`, `de-DE-KillianNeural`: sehr natürliche Butler-Stimmen |
+
+> **Edge TTS:** Sie müssen keine Stimmen-ID mehr eintippen. Wählen Sie die Edge-Engine, dann erscheinen die deutschen Neural-Stimmen direkt in der Liste – am natürlichsten klingen *Florian* und *Seraphina (Multilingual)*. Für natürlichen Klang den Charakter **Eigen** wählen, Tonhöhe und Tempo auf 1,0.
+
+| **Google Translate** | Cloud, eingebaut | eine Stimme, eher robotisch |
+| **Google AI TTS** | Cloud | gute Qualität, aber mit Tageslimit |
+
+Ist Home Assistant nicht erreichbar, spricht automatisch die Handy-Stimme.
+
+---
+
+## Weckwort
+
+- Einschalten unter **SETUP → WECKWORT**. Das Weckwort selbst ist frei wählbar, Standard ist „Amy“.
+- „Amy, wie spät ist es?“ oder nur „Amy“. AMY antwortet „Ja, Sir?“ und hört dann 8 Sekunden ohne Weckwort zu.
+- Nach jeder Antwort hört AMY noch **6 Sekunden** weiter, für Nachfragen ohne Weckwort.
+- Das Weckwort funktioniert, **solange die App geöffnet ist**. Der Bildschirm bleibt dafür an.
+- Der grüne Chip `„AMY“` in der Kopfzeile zeigt, dass das Weckwort aktiv ist.
+
+---
+
+## Gedächtnis
+
+AMY merkt sich Dinge, die Sie ihr sagen. Die Notizen bleiben **nur auf dem Handy** und gehen ausschließlich an Ollama, nie an Home Assistant. Alle Notizen sehen und löschen Sie unter **SETUP → GEDÄCHTNIS**.
+
+---
+
+## Timer und Erinnerungen
+
+- Ein Timer läuft gleichzeitig.
+- Er klingelt **auch bei geschlossener App** als Benachrichtigung mit Wecker-Ton.
+- Bei offener App sagt AMY: „Erinnerung, Sir: Wäsche.“
+- Die Restzeit steht im Dock unter **SYSTEM → TIMER**.
+
+---
+
+## Wetter, Termine und Morgen-Briefing
+
+- Wetter und Kalender findet AMY **automatisch** in Home Assistant. Unter **SETUP** lassen sich bestimmte Entitäten festlegen, z. B. `weather.forecast_home` oder `calendar.privat`.
+- Zwischen 5 und 11 Uhr gibt es beim ersten Öffnen am Tag ein **Morgen-Briefing** mit Wetter und Terminen. Abschaltbar unter **SETUP → VERHALTEN**.
+
+---
+
+## Zigbee-Netz anzeigen
+
+Sagen Sie „Amy, zeig mir das Zigbee-Netz“ (auch „Mesh“ oder „Funknetz“). AMY liest die Geräte samt Nachbartabellen aus **ZHA** und zeichnet das Netz im Hauptbild:
+
+- **Mitte:** der Koordinator. **Innerer Ring:** Router (violett). **Äußerer Ring:** Endgeräte, jeweils bei ihrem Router.
+- **Linienfarbe** nach Signalqualität (LQI): grün gut (ab 150), gelb mittel (ab 80), rot schwach. Gestrichelte Linien sind Querverbindungen zwischen Routern.
+- Schwache oder offline Geräte pulsieren rot bzw. grau.
+- **Antippen** zeigt Details: Typ, LQI, über welchen Router, Modell, zuletzt gesehen.
+- AMY sagt dazu eine Zusammenfassung an, etwa: „Ihr Zigbee-Netz hat 12 Geräte … Fast alles hängt an Waschmaschine. Ein zweiter Router würde das Netz stabiler machen.“
+
+> Voraussetzung: ZHA und ein Token mit Administrator-Rechten. Zigbee2MQTT wird noch nicht unterstützt.
+
+## Hausgeist
+
+Der Reiter **GEIST** zeigt, was heute im Haus passiert ist. AMY liest dafür das Logbuch von Home Assistant seit Mitternacht und lässt einen kleinen Geist erzählen:
+
+- „Haustür öffnete sich.“ · „Ich spürte Bewegung: Flur.“ · „Kodi Wohnzimmer begann zu spielen.“ · „Basti ist nach Hause gekommen.“
+- Erzählt werden Türen und Fenster, Bewegung, Licht, Schalter, Medienplayer, Personen, Rollläden, Schlösser, Heizung und Haushaltsgeräte (Waschmaschine, Airfryer, Kaffeemaschine …).
+- Wiederholte Bewegung desselben Melders wird innerhalb von 10 Minuten nur einmal erzählt.
+- Wichtige Momente (Haustür, Personen kommen und gehen, Gerät fertig) erscheinen hell.
+
+**Sprachbefehl:** „Hausgeist, was war heute los?“ oder „Was ist heute passiert?“ – AMY erzählt den Tag.
+
+**Spontane Meldungen:** Im SETUP unter *Hausgeist meldet sich bei Ereignissen* einschalten. Dann sagt AMY wichtige Ereignisse sofort an, während die App offen ist.
+
+> **Speichern:** Unten im SETUP sitzt der Knopf **SPEICHERN**. Er sichert alle Einstellungen und kehrt zum Hauptbild zurück. (Beim Verlassen des SETUP wird zusätzlich automatisch gespeichert.)
+
+## Zugriff von unterwegs (Tailscale)
+
+1. Tailscale-Add-on in Home Assistant und die Tailscale-App auf dem Handy installieren.
+2. Im SETUP unter **Adresse zu Hause (WLAN)** die normale Adresse eintragen, z. B. `http://192.168.178.20:8123`.
+3. Unter **Adresse unterwegs (Tailscale, optional)** die Tailscale-IP eintragen: `http://100.x.x.x:8123`
+4. **VERBINDUNG TESTEN** prüft beide Adressen.
+
+AMY nimmt zu Hause automatisch die WLAN-Adresse und wechselt unterwegs von selbst auf Tailscale – und zurück, sobald das Heimnetz wieder erreichbar ist. Welche gerade aktiv ist, steht im Reiter SYSTEM unter **VERBINDUNG**.
+
+Tailscale muss am Handy verbunden sein (Android: „Always-on VPN“). Die Verbindung ist durch Tailscale verschlüsselt. Achtung: Kamera-Livebilder unterwegs verbrauchen mobile Daten.
+
+## Berechtigungen
+
+| Berechtigung | Wofür | Pflicht? |
+|---|---|---|
+| Mikrofon | Sprachbefehle, Weckwort | für Sprache |
+| Internet | Verbindung zu Home Assistant und Ollama im Heimnetz | ja |
+| Vibration | Timer-Benachrichtigung | nein |
+
+AMY braucht **keine** Kamera-Berechtigung. Die Taschenlampe läuft ohne Kamerabild.
+
+---
+
+## Datenschutz
+
+- **Keine Cloud, keine Werbung, keine Analyse.**
+- AMY spricht nur mit **Ihrem** Home Assistant und, falls gewählt, **Ihrem** Ollama.
+- Token, Einstellungen und Gedächtnis bleiben auf dem Handy.
+- Die **Spracherkennung** nutzt den Dienst des Handys (meist Google). Mit installiertem **deutschem Offline-Sprachpaket** bleibt sie auf dem Gerät.
+- Cloud-Stimmen (Edge TTS, Google) erhalten den vorzulesenden Text. Mit Piper bleibt alles lokal.
+
+---
+
+## Fehlerbehebung
+
+<details>
+<summary><b>„App nicht installiert, da sie nicht mit deinem Smartphone kompatibel ist“</b></summary>
+
+Die allererste Testversion war für Android 6 gebaut und wird von neuen Android-Versionen abgelehnt. Ab Version 1.0 (Neubau) und in allen Releases ist das behoben. Bitte die aktuelle APK aus den Releases verwenden.
+</details>
+
+<details>
+<summary><b>Feld HAUS zeigt OFFLINE oder „Token ungültig“</b></summary>
+
+- Adresse prüfen: `http://` am Anfang, Port `:8123` am Ende.
+- IP-Adresse statt `homeassistant.local` verwenden.
+- Token neu erstellen und vollständig einfügen.
+- Unterwegs: Ist Tailscale am Handy eingeschaltet?
+</details>
+
+<details>
+<summary><b>AMY findet eine Kamera oder ein Gerät nicht</b></summary>
+
+- Sagen Sie etwas, das sicher nicht passt, z. B. „Zeig mir Kamera Keller“. AMY zählt dann auf, welche Kameras sie kennt, samt Raum.
+- Fehlt bei allen der Raum: Das Token ist nicht von einem Administrator, oder den Geräten ist in Home Assistant kein **Bereich** zugeordnet.
+- Kurze, eindeutige Namen in Home Assistant helfen der Erkennung sehr.
+</details>
+
+<details>
+<summary><b>Kamera zeigt nur „BILD“ statt „LIVE“</b></summary>
+
+Die Kamera liefert in Home Assistant keinen MJPEG-Stream (häufig bei Tapo). AMY zeigt dann Standbilder, etwa eins pro Sekunde.
+</details>
+
+<details>
+<summary><b>Home-Assistant-Stimme: „Audio HTTP 500“</b></summary>
+
+Home Assistant konnte den Ton nicht erzeugen. Häufige Gründe:
+
+- Die gewählte Stimme gehört nicht zur Engine. Stimme leeren oder neu wählen.
+- Das Tageslimit ist erreicht (Google AI TTS).
+- Den genauen Grund zeigt Home Assistant unter *Einstellungen → System → Protokolle*.
+</details>
+
+<details>
+<summary><b>Das Weckwort reagiert nicht oder piept</b></summary>
+
+- Ist der Haken unter **SETUP → WECKWORT** gesetzt und das Mikrofon erlaubt?
+- Die Android-Spracherkennung startet alle paar Sekunden neu. Auf manchen Handys ist das ein kurzer Piepton.
+- Ohne Offline-Sprachpaket braucht die Erkennung Internet.
+- „Amy“ wird manchmal als „Emmy“ oder „Ami“ erkannt. Das versteht AMY ebenfalls.
+</details>
+
+<details>
+<summary><b>Ollama antwortet nicht</b></summary>
+
+- Ollama muss im Netz erreichbar sein: `OLLAMA_HOST=0.0.0.0` setzen und Ollama neu starten.
+- Unter **SETUP → OLLAMA-MODELLE LADEN** prüfen, ob die Verbindung steht.
+- Große Modelle brauchen auf schwacher Hardware lange. AMY wartet bis zu 2 Minuten.
+</details>
+
+---
+
+## Bekannte Grenzen
+
+- Das Weckwort funktioniert nur bei geöffneter App.
+- Es läuft immer nur ein Timer gleichzeitig.
+- AMY wird nicht über den Google Play Store verteilt.
+
+---
+
+## Danke
+
+Einige Ideen (Weckwort-Ablauf, Gedächtnis, lebendige Anzeige) sind inspiriert von **Project FreeJarvis** von Max Kröner (irgendwasmitIT). Es wurde kein Code daraus übernommen.
+
+A.M.Y. ist ein Name aus den Iron-Man-Filmen. Dieses Projekt ist ein privates Hobbyprojekt und steht in keiner Verbindung zu Marvel.
+
+---
+
+## Lizenz
+
+© 2026 ESPerimente. Alle Rechte vorbehalten.
+
+Die App darf kostenlos heruntergeladen und privat genutzt werden. Verändern, Dekompilieren, Weiterverkaufen oder Veröffentlichen unter anderem Namen ist ohne schriftliche Erlaubnis nicht gestattet. Details in [`LICENSE`](LICENSE).
+
+Änderungen zwischen den Versionen stehen im [`CHANGELOG.md`](CHANGELOG.md).
