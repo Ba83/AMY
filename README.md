@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/bilder/banner.svg" alt="A.M.Y. – Always Minding Your home · Sprachassistent für Android und Home Assistant" width="100%">
+  <img src="banner.svg" alt="A.M.Y. – Always Minding Your home · Sprachassistent für Android und Home Assistant" width="100%">
 </p>
 
 <p align="center">
@@ -66,17 +66,17 @@ In der Mitte des Bildschirms arbeitet ein **neuronales Netz**. Es zeigt live, wa
 ## Bildschirmfotos
 
 <p align="center">
-  <img src="docs/bilder/oberflaeche.svg" alt="Aufbau des Hauptbildschirms" width="90%">
+  <img src="oberflaeche.svg" alt="Aufbau des Hauptbildschirms" width="90%">
 </p>
 
 <!--
   Echte Bildschirmfotos: Dateien in den Ordner "screenshots" legen
-  (Namen siehe screenshots/README.md). Dann diese Zeilen aktivieren:
+  (Namen siehe README.md). Dann diese Zeilen aktivieren:
 
 <p align="center">
-  <img src="screenshots/hauptbild.png" width="30%">
-  <img src="screenshots/kameras.png" width="30%">
-  <img src="screenshots/setup.png" width="30%">
+  <img src="hauptbild.png" width="30%">
+  <img src="kameras.png" width="30%">
+  <img src="setup.png" width="30%">
 </p>
 -->
 
@@ -163,7 +163,7 @@ Unter **GEHIRN** festlegen, wer freie Fragen beantwortet. Mehr dazu unter [Das G
 ### Was das Netz Ihnen zeigt
 
 <p align="center">
-  <img src="docs/bilder/zustaende.svg" alt="Die vier Zustände des neuronalen Netzes" width="100%">
+  <img src="zustaende.svg" alt="Die vier Zustände des neuronalen Netzes" width="100%">
 </p>
 
 | Farbe | Zustand | Was passiert |
@@ -210,7 +210,7 @@ AKTION: ON
 Sagen Sie „Amy, …“ (mit Weckwort) oder tippen Sie auf **SPRICH** und sprechen Sie direkt.
 
 <p align="center">
-  <img src="docs/bilder/ablauf.svg" alt="So verarbeitet AMY einen Satz" width="100%">
+  <img src="ablauf.svg" alt="So verarbeitet AMY einen Satz" width="100%">
 </p>
 
 ### Allgemein
