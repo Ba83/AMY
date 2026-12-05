@@ -427,7 +427,7 @@ Sagen Sie „Amy, zeig mir das Zigbee-Netz“ (auch „Mesh“ oder „Funknetz�
 
 Der Reiter **GEIST** zeigt, was heute im Haus passiert ist. AMY liest dafür das Logbuch von Home Assistant seit Mitternacht und lässt einen kleinen Geist erzählen:
 
-- „Haustür öffnete sich.“ · „Ich spürte Bewegung: Flur.“ · „Kodi Wohnzimmer begann zu spielen.“ · „Basti ist nach Hause gekommen.“
+- „Haustür öffnete sich.“ · „Ich spürte Bewegung: Flur.“ · „Kodi Wohnzimmer begann zu spielen.“ · „Alex ist nach Hause gekommen.“
 - Erzählt werden Türen und Fenster, Bewegung, Licht, Schalter, Medienplayer, Personen, Rollläden, Schlösser, Heizung und Haushaltsgeräte (Waschmaschine, Airfryer, Kaffeemaschine …).
 - Wiederholte Bewegung desselben Melders wird innerhalb von 10 Minuten nur einmal erzählt.
 - Wichtige Momente (Haustür, Personen kommen und gehen, Gerät fertig) erscheinen hell.

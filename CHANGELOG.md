@@ -4,7 +4,7 @@
 - Neuer Paketname `de.esperimente.amy` und neuer Signaturschlüssel (ESPerimente). Einmalig nötig: Die alte AMY (3.4.1 und älter) bitte deinstallieren, Einstellungen neu eintragen. Ab jetzt wieder normale Updates.
 
 ## 3.4
-- Natürlichere Sprachausgabe: "20,2 C" wird "20,2 Grad", "Basti +2" wird "Basti und 2 weitere", Prozent, Uhrzeiten, Datum und Einheiten werden ausgeschrieben, GROSSBUCHSTABEN nicht mehr buchstabiert. Der angezeigte Text bleibt unverändert.
+- Natürlichere Sprachausgabe: "20,2 C" wird "20,2 Grad", "Alex +2" wird "Alex und 2 weitere", Prozent, Uhrzeiten, Datum und Einheiten werden ausgeschrieben, GROSSBUCHSTABEN nicht mehr buchstabiert. Der angezeigte Text bleibt unverändert.
 - Neues App-Icon mit A.M.Y.-Schriftzug und Neuronennetz (auch als adaptives Icon).
 
 ## 3.3
@@ -21,7 +21,7 @@
 ## 3.1
 - Neuer Name: **AMY** (Always Minding Your home), benannt nach der Hündin des Entwicklers
 - Neues Standard-Weckwort „Amy“, Verwechslungen wie „Ami“ und „Emmy“ werden mitverstanden
-- Neuer Paketname `de.sebastianlange.amy`: AMY wird neben der alten Jarvis-App installiert, Einstellungen bitte neu eintragen
+- Neuer Paketname: AMY wird neben der alten Jarvis-App installiert, Einstellungen bitte neu eintragen
 - Sprach-Charaktere neutral benannt (Klassisch, Butler, Edwin, Flink), AMY spricht als Assistentin
 
 ## 3.0.2
