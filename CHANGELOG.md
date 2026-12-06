@@ -1,5 +1,23 @@
 # Änderungen
 
+## 3.7
+- Neues Energienetz („Zeig mir die Energie“): mitgeliefertes holografisches 3D-Hausbild mit fließendem Strom vom Zählerkasten zu jedem aktiven Gerät, Plaketten für Leistung und Akkus an den passenden Stellen im Haus, Geräteliste, Batteriegeräte und Kennzahlen (aktive Geräte, größter Verbraucher, Hochrechnung und Kosten pro Tag). Daten aus Powercalc, live alle 5 Sekunden. Im Setup unter ENERGIE anpassbar: Geräteauswahl mit Namen, Mindestleistung, Akkus, Strompreis, eigene Plakettenstellen, eigenes Hausbild aus Home Assistant oder ein aus den Räumen gezeichnetes Haus.
+- Gedanken am Gehirn als ruhige Notizen statt orangefarbener Kästen (höchstens drei, seitlich, ohne Überlappung); Sprechen leuchtet jetzt blau statt orange.
+- Müllabfuhr: Namen ohne „Waste Collection Schedule“, Abholtermin rechts, nächste Abholung oben.
+- Räumliches Gehirn: Großhirnhälften mit Windungen, Stirn-, Schläfen- und Hinterhauptslappen, Kleinhirn und Hirnstamm, mit Perspektive und Tiefe.
+- Setup in Seiten aufgeteilt: Verbindung, Geräte, Sprache, Gehirn, Anzeige, Energie, Verhalten, Hintergrund, Updates & Sicherung.
+- INFO zeigt die Müllabfuhr (Sensoren oder Kalender) und anstehende Termine der nächsten zwei Wochen.
+- Neural Core 2.0: drei Neuronenarten (Eingabe Cyan, Verarbeitung Weiß, Steuerung Violett), sichtbare Lichtimpulse und Datenströme auf den Synapsen, Aktivitätswellen beim Nachdenken, mehr räumliche Tiefe mit ganz langsamem Perspektivwechsel.
+- Neuer Zustand „Automation“ (grün): Das Gehirn reagiert auf Ereignisse aus Home Assistant und auf Schaltbefehle.
+- Statusleiste NEURAL CORE unter dem Gehirn: Zustand, Neuronen, Synapsen, Signale und visualisierte Aktivität.
+- Kacheln anpassbar: Im Setup unter ANZEIGE festlegen, was in HAUS, INFO, GEIST und SYSTEM erscheint. Neue optionale SYSTEM-Zeilen: Hausgeist im Hintergrund, neurale Aktivität, Version.
+- Das Dock ist scrollbar: im Feld nach oben und unten wischen, mit Bildlaufleiste.
+- Bis zu 12 Favoriten statt 6.
+- WLAN-Karte: neue Farbgrenzen (gut ab −70 dBm, mittel bis −82 dBm); Geräte, die nur eine Adresse als Namen melden, heißen „Unbenannt (Adresse)“.
+- Korrektur: „Schalte Wohnzimmer Licht an/aus“ schaltet jetzt alle Lichter, die in Home Assistant im Raum Wohnzimmer stehen. Vorher gewannen Geräte, die den Raum nur im Namen tragen (z. B. der Strahler einer Kamera). Kamera-Strahler, Sirenen und Status-LEDs werden bei „Licht im Raum“ nicht mehr mitgeschaltet.
+- Müllabfuhr auf Deutsch: englische Angaben wie „on Tue, 15.12.2026“ werden zu „Di 15.12.“, „morgen“ oder „Do (in 4 Tagen)“; sortiert nach Abholtag.
+- Korrektur: „Schalte das Ambilight ein“ löst nicht mehr gleichnamige Skripte wie „Ambilight aus“ mit aus.
+
 ## 3.6
 - Normales Update über 3.5: gleicher Paketname und gleicher Schlüssel, alle Einstellungen bleiben.
 - Update-Hinweis: AMY fragt bei GitHub nach neuen Versionen (alle 12 Stunden, abschaltbar), auch per Sprache und per Knopf im Setup.

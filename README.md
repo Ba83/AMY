@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Version 3.6</b> · Android 6.0 oder neuer · Home Assistant · keine Cloud-Pflicht · by ESPerimente
+  <b>Version 3.7</b> · Android 6.0 oder neuer · Home Assistant · keine Cloud-Pflicht · by ESPerimente
 </p>
 
 ---
@@ -32,14 +32,15 @@ In der Mitte des Bildschirms arbeitet ein **neuronales Netz**. Es zeigt live, wa
 12. [Gedächtnis](#gedächtnis)
 13. [Timer und Erinnerungen](#timer-und-erinnerungen)
 14. [Wetter, Termine und Morgen-Briefing](#wetter-termine-und-morgen-briefing)
-15. [Hausgeist](#hausgeist)
-16. [Zugriff von unterwegs (Tailscale)](#zugriff-von-unterwegs-tailscale)
-17. [Berechtigungen](#berechtigungen)
-18. [Datenschutz](#datenschutz)
-19. [Fehlerbehebung](#fehlerbehebung)
-20. [Bekannte Grenzen](#bekannte-grenzen)
-21. [Danke](#danke)
-22. [Lizenz](#lizenz)
+15. [Energie und Akkus](#energie-und-akkus-ab-37)
+16. [Hausgeist](#hausgeist)
+17. [Zugriff von unterwegs (Tailscale)](#zugriff-von-unterwegs-tailscale)
+18. [Berechtigungen](#berechtigungen)
+19. [Datenschutz](#datenschutz)
+20. [Fehlerbehebung](#fehlerbehebung)
+21. [Bekannte Grenzen](#bekannte-grenzen)
+22. [Danke](#danke)
+23. [Lizenz](#lizenz)
 
 ---
 
@@ -102,7 +103,7 @@ Ohne Home Assistant funktionieren Uhrzeit, Timer, Gedächtnis, Taschenlampe und 
 
 ## Installation
 
-1. Unter **[Releases](../../releases)** die neueste Datei `AMY-3.6.apk` herunterladen.
+1. Unter **[Releases](../../releases)** die neueste Datei `AMY-3.7.apk` herunterladen.
 2. Die Datei auf dem Handy öffnen.
 3. Android fragt, ob Apps aus dieser Quelle installiert werden dürfen: **erlauben**.
 4. **Installieren** antippen.
@@ -113,6 +114,8 @@ Ohne Home Assistant funktionieren Uhrzeit, Timer, Gedächtnis, Taschenlampe und 
 ---
 
 ## Ersteinrichtung
+
+> **Ab 3.7** ist das SETUP in Seiten aufgeteilt: VERBINDUNG, GERÄTE, SPRACHE, GEHIRN, ANZEIGE, ENERGIE, VERHALTEN, HINTERGRUND sowie UPDATES & SICHERUNG. Eine Kachel antippen öffnet die Seite, die Zurück-Taste führt wieder zur Übersicht.
 
 Tippen Sie unten rechts auf **SETUP**.
 
@@ -159,7 +162,7 @@ Unter **GEHIRN** festlegen, wer freie Fragen beantwortet. Mehr dazu unter [Das G
 | Nr. | Bereich | Bedeutung |
 |---|---|---|
 | 1 | **Kopfzeile** | Name, Version, Uhrzeit. Die Chips zeigen: Verbindung zu Home Assistant, Weckwort aktiv, welches Gehirn arbeitet |
-| 2 | **Neuronales Netz** | Zeigt, was AMY tut. Antippen startet das Zuhören |
+| 2 | **Neuronales Netz** | Zeigt, was AMY tut. Antippen startet das Zuhören. Darunter die Leiste **NEURAL CORE** mit Zustand, Kennzahlen und Aktivität |
 | 3 | **Gedankenspur** | Die letzten drei Gedanken mit Uhrzeit |
 | 4 | **Gespräch** | Ihre letzte Frage (SIE) und AMYs Antwort |
 | 5 | **Dock** | Reiter HAUS, INFO, GEIST und SYSTEM |
@@ -173,10 +176,13 @@ Unter **GEHIRN** festlegen, wer freie Fragen beantwortet. Mehr dazu unter [Das G
 
 | Farbe | Zustand | Was passiert |
 |---|---|---|
-| Cyan | **Bereit** | AMY wartet, vereinzelte Signale |
-| Weiß | **Ich höre** | Die linke Seite (Eingang) feuert im Takt Ihrer Stimme |
-| Violett | **Denke nach** | Signal-Kaskaden quer durch das Netz, z. B. während eine KI antwortet |
-| Orange | **Spreche** | Die rechte Seite (Ausgang) pulsiert |
+| Cyan | **Bereit** | AMY wartet, wenige Impulse, ruhiges Leuchten |
+| Weiß | **Ich höre** | Die Eingabe-Neuronen links feuern im Takt Ihrer Stimme |
+| Violett | **Denke nach** | Aktivitätswellen laufen vom Eingang zur Steuerung, viele Datenströme |
+| Orange | **Spreche** | Die Steuerungs-Neuronen rechts pulsieren |
+| Grün | **Automation** (ab 3.7) | Ein Ereignis aus Home Assistant oder ein Schaltbefehl: Impulse laufen über die Steuerungs-Neuronen |
+
+**Neural Core 2.0 (ab 3.7):** Das Gehirn ist jetzt räumlich: zwei Großhirnhälften mit Windungen, Schläfenlappen, Kleinhirn und Hirnstamm, leicht schräg von vorne gesehen. Das Netz hat drei Neuronenarten. **Cyan** steht für Eingabe (Sprache und Sensoren), **Weiß** für Verarbeitung und **Violett** für Steuerung (Automationen und Entscheidungen). Lichtimpulse wandern sichtbar von Neuron zu Neuron, kleine Lichtpartikel fließen als Datenströme über die Synapsen. Vorne liegende Neuronen sind größer und heller, hintere dunkler, und die Perspektive wechselt ganz langsam. Die Leiste **NEURAL CORE** unter dem Gehirn zeigt Neuronen, Synapsen, Signale und eine Aktivität in Prozent. Das ist eine Visualisierung, kein echter Auslastungswert der KI.
 
 Während AMY einen Satz verarbeitet, erscheinen an den Neuronen gelbe **Gedanken-Etiketten**, zum Beispiel:
 
@@ -193,10 +199,14 @@ AKTION: ON
 
 | Reiter | Inhalt |
 |---|---|
-| **HAUS** | Ihre Favoriten oder, ohne Favoriten, eine Lage: Lichter an, offene Türen und Fenster, Bewegung, wer zu Hause ist. Unten **ALLE GERÄTE** |
-| **INFO** | Wetter und Termine von heute und morgen |
+| **HAUS** | Ihre Favoriten (bis zu 12) und eine Lage: Lichter an, offene Türen und Fenster, Bewegung, wer zu Hause ist. Unten **ALLE GERÄTE** |
+| **INFO** | Wetter, Müllabfuhr und die anstehenden Termine der nächsten zwei Wochen |
 | **GEIST** | Tageschronik des Hausgeists: Uhrzeit, Ereignis, wichtige Momente hell |
-| **SYSTEM** | Akku, Temperatur, Gehirn, Timer, Weckwort, Taschenlampe |
+| **SYSTEM** | Akku, Temperatur, Gehirn, Timer, Weckwort, Verbindung; wahlweise Hausgeist im Hintergrund, neurale Aktivität und Version |
+
+**Müllabfuhr:** AMY nimmt Sensoren mit Müll, Abfall oder Tonne im Namen, zum Beispiel aus der Integration *Waste Collection Schedule*. Gibt es keine, sucht AMY passende Einträge im Kalender (Restmüll, Gelber Sack, Papier, Biotonne …). Heute und morgen werden orange markiert.
+
+**Anpassen (ab 3.7):** Im SETUP unter **ANZEIGE** legen Sie für jeden Reiter fest, welche Zeilen erscheinen. Beim GEIST wählen Sie, welche Arten von Ereignissen gezeigt werden (Türen, Bewegung, Licht, Medien, Personen, Geräte, Heizung). Sind es mehr Zeilen, als ins Dock passen, wischen Sie darin nach oben und unten. Eine Leiste am rechten Rand zeigt, wo Sie sind.
 
 ### Die Tasten
 
@@ -260,6 +270,8 @@ AMY kennt alle Geräte aus Home Assistant mit Namen und Raum.
 | „Zeig mir die Steckdosen“ | Schalter zum Antippen |
 | „Zeig mir die Thermostate“ | Thermostate mit − / + |
 | „Zeig mir die Rollläden“ | Rollläden mit ▲ ■ ▼ |
+| „Zeig mir die Energie“ / „Was verbraucht gerade Strom?“ | Energienetz mit Holo-Haus, Geräten, Akkus und Kosten (ab 3.7) |
+| „Zeig mir die Batteriestände“ | dieselbe Karte, Akkus unten |
 | „Schließen“ / „Fenster zu“ | schließt das Fenster |
 
 ### Wetter, Termine, Hausgeist
@@ -433,9 +445,23 @@ Sagen Sie „Amy, zeig mir das Zigbee-Netz“ (auch „Mesh“ oder „Funknetz�
 
 > Voraussetzung: ZHA und ein Token mit Administrator-Rechten. Zigbee2MQTT wird noch nicht unterstützt.
 
+## Energie und Akkus (ab 3.7)
+
+„Zeig mir die Energie“, „Was verbraucht gerade Strom?“ oder „Zeig mir die Batteriestände“ öffnet das **Energienetz**:
+
+- **Holo-Haus:** ein mitgeliefertes leuchtendes 3D-Hausbild. Vom Zählerkasten am Mast fließt der Strom als laufende Strichlinie zu jedem aktiven Gerät; jedes Gerät und jeder Akku hat seine Plakette an der passenden Stelle im Haus. Ab 50 W wird es orange.
+- **Geräteliste:** alle Geräte mit Symbol und Leistung, ausgeschaltete grau.
+- **BATTERIEGERÄTE:** alle Akkus in Prozent, der schwächste zuerst, mit „ALLE OK“ oder Anzahl schwacher Akkus.
+- **Kennzahlen:** aktive Geräte, größter Verbraucher, Hochrechnung pro Tag und Kosten pro Tag.
+- **Live:** alle 5 Sekunden neu. AMY sagt dazu, was gerade läuft und ob ein Akku fast leer ist.
+
+Die Geräte kommen automatisch aus **Powercalc**. Im SETUP unter **ENERGIE** lassen sich eigene Geräte, Mindestleistung, Akkus, Strompreis, eigene Plakettenstellen und auf Wunsch ein **eigenes Hausbild** aus Home Assistant einstellen.
+
+Alle Einzelheiten stehen in [ENERGIE.md](ENERGIE.md).
+
 ## WLAN-Netz anzeigen (ab 3.6)
 
-„Zeig mir das WLAN“ oder „Wie ist der WLAN-Empfang?“ öffnet eine Netzkarte wie beim Zigbee-Netz. In der Mitte ist der Router, innen sitzen die Mesh-Knoten, außen die verbundenen Geräte. Die Farbe zeigt die Signalstärke: grün ab −60 dBm, gelb bis −72 dBm, rot darunter. Ein Gerät antippen zeigt dBm, Frequenzband und Datenrate. AMY sagt dazu, welche Geräte schwachen Empfang haben.
+„Zeig mir das WLAN“ oder „Wie ist der WLAN-Empfang?“ öffnet eine Netzkarte wie beim Zigbee-Netz. In der Mitte ist der Router, innen sitzen die Mesh-Knoten, außen die verbundenen Geräte. Die Farbe zeigt die Signalstärke: grün ab −70 dBm, gelb bis −82 dBm, rot darunter (seit 3.7; vorher waren die Grenzen −60 und −72 dBm). Meldet der Router statt eines Namens nur eine Adresse, zeigt AMY „Unbenannt (Adresse)“ oder den Namen aus der Entität. Ein Gerät antippen zeigt dBm, Frequenzband und Datenrate. AMY sagt dazu, welche Geräte schwachen Empfang haben.
 
 Voraussetzung ist eine Router-Integration in Home Assistant, die WLAN-Geräte als `device_tracker` mit Signalwert anlegt. Getestet ist das Format von **Huawei Mesh Router** (HACS) mit den Attributen `rssi`, `connected_via` und `interface_type`. Andere Integrationen mit `rssi` oder `signal` funktionieren meist auch.
 
