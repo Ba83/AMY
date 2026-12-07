@@ -1053,9 +1053,9 @@
 <text x="1128.0" y="278.0" text-anchor="end" font-family="'Roboto Mono',Consolas,monospace" font-size="14" fill="#F2FBFF">MORGEN</text>
 <text x="905" y="338" text-anchor="middle" font-family="'Roboto Mono',Consolas,monospace" font-size="12" fill="#7D99AE" letter-spacing="3">NEURAL CORE 2.0 · <tspan fill="#34E7FF">INPUT</tspan> · <tspan fill="#F2FBFF">PROCESS</tspan> · <tspan fill="#B59BFF">CONTROL</tspan></text>
 <text x="70" y="150" font-family="'Roboto Condensed','Arial Narrow',Arial,sans-serif" font-weight="bold" font-size="76" fill="url(#brand)" letter-spacing="2">A.M.Y.</text>
-<text x="74" y="190" font-family="'Roboto Mono',Consolas,monospace" font-size="17" fill="#7D99AE" letter-spacing="2">ALWAYS MINDING YOUR HOME · 3.7</text>
+<text x="74" y="190" font-family="'Roboto Mono',Consolas,monospace" font-size="17" fill="#7D99AE" letter-spacing="2">ALWAYS MINDING YOUR HOME · 3.8</text>
 <text x="74" y="236" font-family="'Roboto Condensed','Arial Narrow',Arial,sans-serif" font-size="24" fill="#F2FBFF">Sprachassistent für Android und Home Assistant</text>
-<text x="74" y="268" font-family="'Roboto Condensed','Arial Narrow',Arial,sans-serif" font-size="18" fill="#A9C0D0">Neues 3D-Gehirn · Energiekarte · Eigene Kacheln · Setup-Seiten</text>
-<text x="74" y="294" font-family="'Roboto Condensed','Arial Narrow',Arial,sans-serif" font-size="18" fill="#A9C0D0">Weckwort · Haussteuerung · Kameras · Gedächtnis · Müllabfuhr</text>
+<text x="74" y="268" font-family="'Roboto Condensed','Arial Narrow',Arial,sans-serif" font-size="18" fill="#A9C0D0">Gesprächsmodus · Kamera-Ereignisse · Tablet · Autoradio</text>
+<text x="74" y="294" font-family="'Roboto Condensed','Arial Narrow',Arial,sans-serif" font-size="18" fill="#A9C0D0">3D-Gehirn · Energiekarte · Haussteuerung · Hausgeist</text>
 <text x="74" y="334" font-family="'Roboto Mono',Consolas,monospace" font-size="13" fill="#7D99AE">by ESPerimente</text>
 </svg>

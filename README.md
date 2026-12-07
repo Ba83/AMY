@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Version 3.7</b> · Android 6.0 oder neuer · Home Assistant · keine Cloud-Pflicht · by ESPerimente
+  <b>Version 3.8</b> · Android 6.0 oder neuer · Handy, Tablet und Autoradio · Home Assistant · keine Cloud-Pflicht · by ESPerimente
 </p>
 
 ---
@@ -33,14 +33,15 @@ In der Mitte des Bildschirms arbeitet ein **neuronales Netz**. Es zeigt live, wa
 13. [Timer und Erinnerungen](#timer-und-erinnerungen)
 14. [Wetter, Termine und Morgen-Briefing](#wetter-termine-und-morgen-briefing)
 15. [Energie und Akkus](#energie-und-akkus-ab-37)
-16. [Hausgeist](#hausgeist)
-17. [Zugriff von unterwegs (Tailscale)](#zugriff-von-unterwegs-tailscale)
-18. [Berechtigungen](#berechtigungen)
-19. [Datenschutz](#datenschutz)
-20. [Fehlerbehebung](#fehlerbehebung)
-21. [Bekannte Grenzen](#bekannte-grenzen)
-22. [Danke](#danke)
-23. [Lizenz](#lizenz)
+16. [Neu in 3.8: Gespräch, Kameras, Tablet und Autoradio](#neu-in-38-gespräch-kameras-tablet-und-autoradio)
+17. [Hausgeist](#hausgeist)
+18. [Zugriff von unterwegs (Tailscale)](#zugriff-von-unterwegs-tailscale)
+19. [Berechtigungen](#berechtigungen)
+20. [Datenschutz](#datenschutz)
+21. [Fehlerbehebung](#fehlerbehebung)
+22. [Bekannte Grenzen](#bekannte-grenzen)
+23. [Danke](#danke)
+24. [Lizenz](#lizenz)
 
 ---
 
@@ -51,7 +52,9 @@ In der Mitte des Bildschirms arbeitet ein **neuronales Netz**. Es zeigt live, wa
 | 🧠 **Neuronales Netz** | Ein leuchtendes Gehirn aus Neuronen und Synapsen, das sich leicht dreht und live zeigt, was AMY hört, denkt und tut |
 | 🎙️ **Sprache** | Mikrofon-Taste oder Weckwort „Amy“, solange die App offen ist |
 | 🏠 **Haussteuerung** | Voller Zugriff auf alle Entitäten Ihres Home Assistant: Lichter, Schalter, Heizung, Rollläden, Szenen, Skripte |
-| 📷 **Kameras** | „Zeig mir die Kameras“: Livebilder als Fenster direkt im Hauptbild |
+| 📷 **Kameras** | „Zeig mir die Kameras“: Livebilder als Fenster direkt im Hauptbild; Person erkannt: Standbild und Ansage (ab 3.8) |
+| 💬 **Gesprächsmodus** | Rückfragen ohne Weckwort: „Und im Schlafzimmer?“, „Und wieder aus“, „Mach es etwas wärmer“ (ab 3.8) |
+| 📱 **Ansichten** | Handy, Tablet im Querformat (Dauerbetrieb) und Autoradio mit großen Schnellaktionen (ab 3.8) |
 | 🎛️ **Bedienkacheln** | Lichter mit Dimmer, Schalter, Thermostate mit − / +, Rollläden mit ▲ ■ ▼ |
 | 💬 **Gehirn** | Freie Fragen an den Assist von Home Assistant oder an eine lokale KI (Ollama) |
 | 🗣️ **Stimmen** | Handy-Stimmen oder Stimmen aus Home Assistant (Piper, Edge TTS, Home Assistant Cloud …) |
@@ -459,6 +462,78 @@ Die Geräte kommen automatisch aus **Powercalc**. Im SETUP unter **ENERGIE** las
 
 Alle Einzelheiten stehen in [ENERGIE.md](ENERGIE.md).
 
+## Neu in 3.8: Gespräch, Kameras, Tablet und Autoradio
+
+### Gesprächsmodus
+Nach jeder Antwort hört AMY ein paar Sekunden weiter zu, ohne Weckwort und ohne erneutes Tippen. Rückfragen beziehen sich auf den letzten Befehl (zwei Minuten lang):
+
+| Sie sagen | AMY versteht |
+|---|---|
+| „Schalte das Licht im Wohnzimmer an“ | … |
+| „Und im Schlafzimmer?“ | Schalte das Licht im Schlafzimmer an |
+| „Und wieder aus.“ | Schalte das Licht im Schlafzimmer aus |
+| „Wie warm ist es im Bad?“ … „Und in der Küche?“ | Wie warm ist es in der Küche |
+| „Mach es etwas wärmer“ | Zuletzt genannte Heizung +0,5 Grad (gibt es nur eine, diese) |
+| „Mach das Wohnzimmer 2 Grad kälter“ | Heizung im Wohnzimmer −2 Grad |
+| „Heller“ / „Etwas dunkler“ | Zuletzt geschaltete Lampen ±25 % bzw. ±10 % |
+
+Abschalten: SETUP › SPRACHE › GESPRÄCH.
+
+### Mikrofon bleibt an (Weckwort in der App)
+Die Android-Spracherkennung beendet sich nach ein paar Sekunden Stille und muss neu starten, deshalb ging das Mikrofon bisher alle paar Sekunden aus und an. Ab 3.8 nutzt AMY bei geöffneter App die eigene Weckwort-Erkennung, sobald das Weckwort angelernt ist (SETUP › HINTERGRUND › WECKWORT ANLERNEN, dreimal „Amy“ sprechen). Das Mikrofon bleibt dann durchgehend an; nach „Amy“ kommt ein kurzer Ton, danach den Befehl sprechen. Abschaltbar mit „Mikrofon bei geöffneter App durchgehend an“.
+
+Gegen Fehlalarme gibt es unter SETUP › HINTERGRUND:
+
+| Einstellung | Wirkung |
+|---|---|
+| Strenge (5 Stufen) | „Sehr streng“ reagiert nur auf sehr ähnlich gesprochenes „Amy“, „Sehr empfindlich“ auf fast alles. Standard: „Streng“. |
+| Mindestlautstärke | „Laut“ ignoriert leisere Geräusche, Fernseher im Hintergrund und Gespräche weiter weg. |
+| Nur auf „Amy“ allein reagieren | Lange Sätze, die zufällig ähnlich anfangen, lösen nicht aus. Nach „Amy“ den Ton abwarten. |
+| Ton nach dem Weckwort | Kurzer Bestätigungston. |
+
+Reagiert AMY auf ein bestimmtes Wort (z. B. „Test“), dieses unter **FEHLALARM-WÖRTER ANLERNEN** aufnehmen: Klingt etwas mehr nach einem dieser Wörter als nach „Amy“, ignoriert AMY es.
+
+Mit **WECKWORT TESTEN** sehen Sie 15 Sekunden lang für jedes Geräusch, ob AMY es als Weckwort erkennt oder warum nicht (zu leise, zu kurz, zu lang, anderer Klang, klingt nicht wie das Weckwort). So lässt sich die Strenge passend einstellen.
+
+Am meisten hilft neues Anlernen: fünfmal „Amy“, in normaler Lautstärke und aus der Entfernung, aus der Sie später sprechen.
+
+### Sicherheitsabfrage
+Bei Garage, Toren, Türöffnern und Schlössern fragt AMY vorher: „Soll ich das Garagentor wirklich öffnen? Ja oder nein.“ Antwort ja: AMY schaltet. Nein oder keine Antwort: abgebrochen. Abschalten: SETUP › VERHALTEN.
+
+### Kamera-Ereignisse
+Erkennt eine Kamera eine Person oder Bewegung (z. B. Sensoren „Person Detection“ oder „Motion“ der Tapo-Integration), zeigt AMY ein kleines Standbild unten links neben dem Gehirn und sagt „Person erkannt: Garten.“ bzw. „Bewegung an Kamera Küche.“ Normale Bewegungsmelder (PIR) lösen kein Kamerabild aus. Tippen auf das Bild oder „Zeig mir das Livebild“ / „Wer ist da?“ öffnet den Livestream.
+
+- AMY findet die Kamera über das gemeinsame Gerät in Home Assistant, über den Namen (z. B. „Kamera Küche“ → „Kamera Küche HD Stream“), über die ID (`binary_sensor.tapo_c216_person_detection` → `camera.tapo_c216_…`) oder über den gleichen Raum.
+- Gezeigt werden nur die HD-Streams. Einen SD-Stream zeigt AMY nur, wenn eine Kamera keinen anderen Stream hat. Falls nötig, unter SETUP › KAMERAS selbst zuordnen: `binary_sensor.garten_person = camera.garten_hd`.
+- Jede Kamera meldet sich höchstens alle 90 Sekunden.
+- Unter SETUP › KAMERAS lässt sich für jede Kamera einzeln „Bewegung“ und „Person“ ein- oder ausschalten.
+- Bei geschlossener App: Benachrichtigung mit Bild, wenn unter HINTERGRUND der Hausgeist als Benachrichtigung aktiv ist.
+- Kameras im Privat-Modus erkennen nichts und melden daher auch nichts.
+
+### Ansichten: Handy, Tablet, Autoradio
+Unter SETUP › ANZEIGE › ANSICHT:
+
+- **Automatisch:** Handy im Hochformat, ab 7 Zoll (600 dp) Tablet.
+- **Handy:** die bekannte Ansicht im Hochformat, unverändert.
+- **Tablet:** Querformat für den Dauerbetrieb, z. B. an der Wand. Links AMY mit Gehirn und Dock, rechts dauerhaft der Energiefluss und die Kameras. Nachts (22–6 Uhr) wird der Bildschirm gedimmt, eine Berührung macht ihn für eine Minute hell.
+- **Autoradio:** für Android-Autoradios (Head-Units, z. B. 1024×600 oder 1280×720), nativ ohne Android Auto. Großer Mikrofon-Knopf in der Mitte, links und rechts bis zu sechs große Schnellaktionen, dunkel und kontrastreich. Die Schnellaktionen stehen unter SETUP › ANZEIGE › AUTORADIO, eine pro Zeile:
+
+```
+Heizung vorheizen = script.vorheizen
+Garage = cover.garagentor
+Flurlicht = light.flur
+```
+
+Statt `=` geht auch `:`; statt der Entität reicht der Gerätename aus Home Assistant (z. B. `Flurlicht`). Besondere Kacheln: `Kameras Live` zeigt die Kameras (HD) direkt im Autoradio, `Energie` den Energiefluss. Jeder andere Text ohne passendes Gerät wird beim Tippen wie ein gesprochener Befehl ausgeführt, z. B. `Garagentor öffnen` (mit Sicherheitsabfrage). Leer gelassen nimmt AMY die ersten schaltbaren Favoriten. Garage, Tore, Türen und Schlösser brauchen ein zweites Tippen. Ob und wann AMY im Auto genutzt wird, entscheidet jeder selbst: Es gibt keinen Autostart und keine Fahrsperre.
+
+**Unterwegs** verbindet sich AMY wie gewohnt über die *Adresse unterwegs* (Tailscale, eigene Domain oder Nabu Casa) und wechselt automatisch zurück, sobald das Heimnetz erreichbar ist.
+
+### Spracherkennung über Home Assistant
+Viele Autoradios haben keine Google-Spracherkennung. Dann kann Home Assistant die Sprache erkennen, z. B. mit dem Whisper-Add-on: unter SETUP › SPRACHE › SPRACHERKENNUNG die Entität eintragen (z. B. `stt.faster_whisper`). AMY nimmt auf, bis Sie eine kurze Pause machen, und schickt den Ton an Home Assistant. Fehlt die Google-Erkennung, nimmt AMY automatisch Home Assistant. Das dauerhafte Weckwort funktioniert dabei nicht, nur Tippen und Rückfragen.
+
+### Hausgeist: offline ist nicht „aus dem Haus“
+Tracker aus dem Router (`source_type: router`) gehören zu Geräten, nicht zu Personen. Geht der Fernseher aus, schreibt der Hausgeist „Sony TV ist offline.“ statt „hat das Haus verlassen“ und schickt keine Benachrichtigung. Namen aus MAC-Adressen oder Kennungen wie `tva5a8e638c42a` werden entfernt.
+
 ## WLAN-Netz anzeigen (ab 3.6)
 
 „Zeig mir das WLAN“ oder „Wie ist der WLAN-Empfang?“ öffnet eine Netzkarte wie beim Zigbee-Netz. In der Mitte ist der Router, innen sitzen die Mesh-Knoten, außen die verbundenen Geräte. Die Farbe zeigt die Signalstärke: grün ab −70 dBm, gelb bis −82 dBm, rot darunter (seit 3.7; vorher waren die Grenzen −60 und −72 dBm). Meldet der Router statt eines Namens nur eine Adresse, zeigt AMY „Unbenannt (Adresse)“ oder den Namen aus der Entität. Ein Gerät antippen zeigt dBm, Frequenzband und Datenrate. AMY sagt dazu, welche Geräte schwachen Empfang haben.
@@ -594,6 +669,8 @@ Home Assistant konnte den Ton nicht erzeugen. Häufige Gründe:
 - Das Weckwort funktioniert nur bei geöffneter App.
 - Es läuft immer nur ein Timer gleichzeitig.
 - AMY wird nicht über den Google Play Store verteilt.
+- Mit der Spracherkennung über Home Assistant gibt es kein dauerhaftes Weckwort, nur Tippen und Rückfragen.
+- Tablet- und Autoradio-Ansicht sind neu (3.8). Rückmeldungen mit Gerätemodell und Auflösung helfen sehr.
 
 ---
 
@@ -601,7 +678,7 @@ Home Assistant konnte den Ton nicht erzeugen. Häufige Gründe:
 
 Einige Ideen (Weckwort-Ablauf, Gedächtnis, lebendige Anzeige) sind inspiriert von **Project FreeJarvis** von Max Kröner (irgendwasmitIT). Es wurde kein Code daraus übernommen.
 
-A.M.Y. ist ein Name aus den Iron-Man-Filmen. Dieses Projekt ist ein privates Hobbyprojekt und steht in keiner Verbindung zu Marvel.
+Der Stil ist von den KI-Assistenten aus den Iron-Man-Filmen inspiriert. Dieses Projekt ist ein privates Hobbyprojekt und steht in keiner Verbindung zu Marvel.
 
 ---
 
