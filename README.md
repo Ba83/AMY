@@ -689,3 +689,13 @@ Der Stil ist von den KI-Assistenten aus den Iron-Man-Filmen inspiriert. Dieses P
 Die App darf kostenlos heruntergeladen und privat genutzt werden. Verändern, Dekompilieren, Weiterverkaufen oder Veröffentlichen unter anderem Namen ist ohne schriftliche Erlaubnis nicht gestattet. Details in [`LICENSE`](LICENSE).
 
 Änderungen zwischen den Versionen stehen im [`CHANGELOG.md`](CHANGELOG.md).
+
+## ☕ Unterstützen
+
+A.M.Y. ist kostenlos und bleibt ein Feierabendprojekt, in dem viele Stunden stecken.
+Wenn sie dir gefällt, freue ich mich über einen Kaffee:
+https://revolut.me/ba_83
+
+Freiwillig. AMY ist auch ohne Spende nett zu dir.
+
+– ESPerimente
