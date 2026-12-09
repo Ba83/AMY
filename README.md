@@ -674,14 +674,6 @@ Home Assistant konnte den Ton nicht erzeugen. Häufige Gründe:
 
 ---
 
-## Danke
-
-Einige Ideen (Weckwort-Ablauf, Gedächtnis, lebendige Anzeige) sind inspiriert von **Project FreeJarvis** von Max Kröner (irgendwasmitIT). Es wurde kein Code daraus übernommen.
-
-Der Stil ist von den KI-Assistenten aus den Iron-Man-Filmen inspiriert. Dieses Projekt ist ein privates Hobbyprojekt und steht in keiner Verbindung zu Marvel.
-
----
-
 ## Lizenz
 
 © 2026 ESPerimente. Alle Rechte vorbehalten.
